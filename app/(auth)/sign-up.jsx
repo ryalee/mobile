@@ -22,12 +22,12 @@ const SignUp = () => {
 
   const handleSignUp = async () => {
     if (!email || !password) {
-      Alert.alert("Opa!", "Preencha todos os campos.")
+      Alert.alert("Error!", "Please fill in all fields")
       return;
     }
 
     if (password.length < 6) {
-      Alert.alert("Opa!", "Sua senha precisa ter pelo menos 6 caracteres.");
+      Alert.alert("Error!", "Your password must be at least 6 characters");
       return;
     }
 
@@ -40,7 +40,7 @@ const SignUp = () => {
       await signUp.prepareEmailAddressVerification({strategy: "email_code"});
       setPendingVerification(true);
     } catch (err) {
-      Alert.alert("Erro", err.errors?.[0]?.message || "Algo deu errado ao criar sua conta. Tente novamente.");
+      Alert.alert("Error", err.errors?.[0]?.message || "Something went wrong. Try again.");
       console.error(JSON.stringify(err, null, 2))
     } finally {
       setLoading(false)
@@ -68,14 +68,14 @@ const SignUp = () => {
             />
           </View>
 
-          <Text style={authStyles.title}>Bem vindo!</Text>
+          <Text style={authStyles.title}>Welcome!</Text>
           
           {/*FORM*/}
           <View style={authStyles.formContainer}>
             <View style={authStyles.inputContainer}>
               <TextInput 
                 style={authStyles.textInput}
-                placeholder="Seu Email"  
+                placeholder="Your Email"  
                 placeholderTextColor={COLORS.textLight}
                 value={email}
                 onChangeText={setEmail}
@@ -87,7 +87,7 @@ const SignUp = () => {
             <View style={authStyles.inputContainer}>
               <TextInput
                 style={authStyles.textInput}
-                placeholder="Sua Senha"  
+                placeholder="Your Password"  
                 placeholderTextColor={COLORS.textLight}
                 value={password}
                 onChangeText={setPassword}
@@ -114,7 +114,7 @@ const SignUp = () => {
               activeOpacity={.8}
             >
               <Text style={authStyles.buttonText}>
-                { loading ? "Cadastrando..." : "Criar Conta" }
+                { loading ? "Creating Account..." : "Create Account" }
               </Text>
             </TouchableOpacity>
 
@@ -124,7 +124,7 @@ const SignUp = () => {
               onPress={() => router.push("/(auth)/sign-in")}
             >
               <Text style={authStyles.linkText}>
-                Já possui uma conta? <Text style={authStyles.link}>Conecte-se!</Text>
+                Already have an account? <Text style={authStyles.link}>Sign In!</Text>
               </Text>
             </TouchableOpacity>
           </View>

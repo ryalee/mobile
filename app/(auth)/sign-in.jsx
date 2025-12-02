@@ -67,14 +67,14 @@ const SignIn = () => {
             />
           </View>
 
-          <Text style={authStyles.title}>Bem vindo de volta!</Text>
+          <Text style={authStyles.title}>Welcome Back!</Text>
 
           {/*FORM*/}
           <View style={authStyles.formContainer}>
             <View style={authStyles.inputContainer}>
               <TextInput 
                 style={authStyles.textInput}
-                placeholder="Seu Email"  
+                placeholder="Enter your Email"  
                 placeholderTextColor={COLORS.textLight}
                 value={email}
                 onChangeText={setEmail}
@@ -86,7 +86,7 @@ const SignIn = () => {
             <View style={authStyles.inputContainer}>
               <TextInput
                 style={authStyles.textInput}
-                placeholder="Sua Senha"  
+                placeholder="Enter your password"  
                 placeholderTextColor={COLORS.textLight}
                 value={password}
                 onChangeText={setPassword}
@@ -113,7 +113,7 @@ const SignIn = () => {
               activeOpacity={.8}
             >
               <Text style={authStyles.buttonText}>
-                { loading ? "Entrando..." : "Entrar" }
+                { loading ? "Signing in..." : "Login" }
               </Text>
             </TouchableOpacity>
 
@@ -123,7 +123,7 @@ const SignIn = () => {
               onPress={() => router.push("/(auth)/sign-up")}
             >
               <Text style={authStyles.linkText}>
-                Ainda não possui uma conta? <Text style={authStyles.link}>Cadastre-se!</Text>
+                Don&apos;t have an account? <Text style={authStyles.link}>Join Now!</Text>
               </Text>
             </TouchableOpacity>
           </View>

@@ -50,13 +50,13 @@ const VerifyEmail = ({ email, onBack }) => {
             />
           </View>
 
-          <Text style={authStyles.title}>Verifique seu Email</Text>
-          <Text style={authStyles.subtitle}>Um código de verificação foi enviado para {email}</Text>
+          <Text style={authStyles.title}>Verify your Email</Text>
+          <Text style={authStyles.subtitle}>A verification code was sent to {email}</Text>
 
           <View style={authStyles.formContainer}>
             <TextInput
               style={authStyles.textInput}
-              placeholder='Insira o código de verificação'
+              placeholder='Enter the verification code'
               placeholderTextColor={COLORS.textLight}
               value={code}
               onChangeText={setCode}
@@ -71,7 +71,7 @@ const VerifyEmail = ({ email, onBack }) => {
               activeOpacity={.8}
             >
               <Text style={authStyles.buttonText}>
-                {loading ? "Verificando..." : "Verificar"}
+                {loading ? "Verifying..." : "Check"}
               </Text>
             </TouchableOpacity>
 
@@ -80,7 +80,7 @@ const VerifyEmail = ({ email, onBack }) => {
               onPress={onBack}
             >
               <Text style={authStyles.linkText}>
-                <Text style={authStyles.link}>Voltar ao cadastro</Text>
+                <Text style={authStyles.link}>Back to sign up</Text>
               </Text>
             </TouchableOpacity>
           </View>
