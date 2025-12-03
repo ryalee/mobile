@@ -1,4 +1,4 @@
-import { View, Text, Alert, ScrollView, TouchableOpacity, FlatList } from 'react-native'
+import { View, Text, Alert, ScrollView, TouchableOpacity, Image, FlatList } from 'react-native'
 import { useClerk, useUser } from '@clerk/clerk-expo';
 import { useState, useEffect } from 'react';
 import { API_URL } from '../../constants/api';
@@ -29,14 +29,14 @@ const Favorites = () => {
           id: favorite.recipeId,
         }))
 
-        setFavoriteRecipes(favorites);
+        setFavoriteRecipes(transformedFavorites);
       } catch (error) {
         Alert.alert("Error", "Failed to load favorite recipes.");
       } finally {
         setLoading(false);
       }
     };
-
+    
     loadFavorites();
   }, [user.id]);
 
